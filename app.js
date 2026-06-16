@@ -4,8 +4,8 @@
 'use strict';
 
 // ── CONSTANTS & DATA ───────────────────────────────────────────
-const FIU_STATE_APPROP = 440.9, FIU_TOTAL_BUDGET = 1969.6, FIU_EG_BUDGET = 736.4;
-const CF_ELIGIBLE = 22.0, DSO_MAX = 13.3, CLIN_MAX = 12.0, AUX_PER_PP = 2.0;
+const FIU_STATE_APPROP = 440.9, FIU_TOTAL_OPER_REVENUES = 1715.3, FIU_EG_BUDGET = 736.4;
+const CF_ELIGIBLE = 22.0, DSO_MAX = 13.3, CLIN_MAX = 12.0, AUX_PER_PP = 1.7;
 
 const DATA = {
   carryforward: {
@@ -51,14 +51,14 @@ const DATA = {
     { school:'FSU', raise:1.75, merit:0.50 },
     { school:'USF', raise:2.5,  merit:1.0  },
     { school:'UF',  raise:1.5,  merit:1.0  },
-    { school:'UCF', raise:3.5,  merit:3.0  },
+    { school:'UCF (impasse)', raise:3.5,  merit:3.0  },
   ],
   reclassifiable: [
     { name:'E&G Carryforward (Unencumbered)', amount:103.4, type:'arbitrage', note:'Shift non-recurring ops expenses here to free E&G base' },
     { name:'DSO Personal Services (Cost Recovery)', amount:13.3, type:'capture',  note:'FIU Foundation 100% cost recovery releases $13.3M recurring E&G' },
     { name:'Baptist Health Affiliation Revenue', amount:27.7, type:'clinical',  note:'FY 2026-27 projected recurring clinical revenue — offset HWCOM salaries' },
-    { name:'Auxiliary Shared Services Fee Increase', amount:8.0, type:'auxiliary', note:'1% fee increase funds central admin payroll off E&G' },
-    { name:'Athletics Auxiliary Transfers (precedent)', amount:12.3, type:'precedent', note:'$9.05M loan forgiveness + $3.2M transfers proves reserve fungibility' },
+    { name:'Auxiliary Shared Services Fee (8%)', amount:13.6, type:'auxiliary', note:'8% fee revenue funds central administration off E&G base ($1.7M per 1% point)' },
+    { name:'Athletics Auxiliary Transfers (precedent)', amount:12.2, type:'precedent', note:'$9.05M loan forgiveness + $3.2M transfers proves reserve fungibility' },
     { name:'Treasury Investment Pool Returns', amount:13.6, type:'treasury',  note:'4.0% net return on $340.5M strategic reserve = ~$13.6M annually' },
     { name:'International Student Service Fee', amount:0.5, type:'fee',       note:'$75/semester × 3,300 F-1 students shifts ISSS off E&G' },
   ],
@@ -307,7 +307,7 @@ function runScenario() {
 }
 
 // ── RECLASSIFICATION LEVERAGE MODELER ─────────────────────────
-const MAX_FREED = CF_ELIGIBLE + DSO_MAX + CLIN_MAX + (5 * AUX_PER_PP); // $57.3M
+const MAX_FREED = CF_ELIGIBLE + DSO_MAX + CLIN_MAX + (5 * AUX_PER_PP); // $55.8M
 
 function leverCalc() {
   const cfPct  = parseFloat(document.getElementById('lev-cf')?.value)||0;
