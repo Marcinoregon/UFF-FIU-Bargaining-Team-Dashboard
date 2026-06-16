@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UFF-FIU Budget Intelligence Platform</title>
+  <meta name="description" content="Strategic budget analysis for UFF-FIU collective bargaining — tracking FIU's recurring funding, carryforward arbitrage, DSO subsidies, and salary pool dynamics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ──────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="10" fill="url(#lg)"/>
+            <path d="M10 28V14h4v5.5h7V14h4v14h-4v-5.5h-7V28H10z" fill="white"/>
+            <circle cx="30" cy="14" r="3" fill="#FFD700" opacity="0.9"/>
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#003087"/><stop offset="1" stop-color="#B22234"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">UFF-FIU</span>
+          <span class="brand-sub">Budget Intelligence</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+        <button class="nav-btn" data-page="recurring">Recurring Analysis</button>
+        <button class="nav-btn" data-page="salary">Salary Tracker</button>
+        <button class="nav-btn" data-page="bargaining">Bargaining Tools</button>
+        <button class="nav-btn" data-page="scenarios">🧮 Scenarios</button>
+        <button class="nav-btn" data-page="documents">Documents</button>
+      </nav>
+      <div class="header-actions">
+        <span class="session-badge">Bargaining Session FY 2024–27</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+
+    <!-- ══ DASHBOARD ══════════════════════════════════════ -->
+    <div class="page active" id="page-dashboard">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <div class="hero-eyebrow">United Faculty of Florida · FIU Chapter</div>
+          <h1 class="hero-title">Know the Budget.<br /><em>Win the Bargain.</em></h1>
+          <p class="hero-subtitle">A strategic analysis platform for UFF-FIU — tracking FIU's recurring vs. non-recurring funding flows, carryforward reserves, DSO subsidies, and clinical revenue offsets to maximize leverage at the bargaining table.</p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" data-nav="recurring">Analyze Funding Streams →</button>
+            <button class="btn btn-ghost" data-nav="bargaining">Bargaining Tools</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card" data-nav="recurring" role="button" tabindex="0">
+            <div class="stat-value">$736.4M</div>
+            <div class="stat-label">FIU E&amp;G Budget (FY 26–27 Req.)</div>
+            <div class="stat-trend up">↑ from $710.9M in FY 24–25</div>
+            <div class="stat-link">View Revenue Analysis →</div>
+          </div>
+          <div class="stat-card" data-nav="recurring" role="button" tabindex="0">
+            <div class="stat-value">$103.4M</div>
+            <div class="stat-label">Unencumbered Carryforward (FY 25–26)</div>
+            <div class="stat-trend up">↑ from $82.6M in FY 24–25</div>
+            <div class="stat-link">Carryforward Arbitrage →</div>
+          </div>
+          <div class="stat-card" data-nav="bargaining" role="button" tabindex="0">
+            <div class="stat-value">$18.1M</div>
+            <div class="stat-label">DSO Personal Services Subsidy</div>
+            <div class="stat-trend down">$13.3M recoverable for E&amp;G salaries</div>
+            <div class="stat-link">See DSO Argument →</div>
+          </div>
+          <div class="stat-card" data-nav="bargaining" role="button" tabindex="0">
+            <div class="stat-value">$27.7M</div>
+            <div class="stat-label">Baptist Health Revenue (FY 26–27 Proj.)</div>
+            <div class="stat-trend up">↑ 23.2% from FY 24–25 actuals</div>
+            <div class="stat-link">Clinical Revenue Offset →</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Concept -->
+      <div class="explainer-section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">The Central Strategy</div>
+            <h2>Four Levers to Force Salary Reclassification</h2>
+            <p class="section-desc">The Sufficient Funds Clause ties wages to state earmarks — but FIU has four distinct internal revenue mechanisms that can fund raises without a single new legislative dollar.</p>
+          </div>
+          <div class="concept-grid four-col">
+            <div class="concept-card problem">
+              <div class="concept-icon">🔄</div>
+              <h3>Carryforward Arbitrage</h3>
+              <p>Demand FIU shift all eligible non-recurring expenses (IT equipment, capital projects) to the $103.4M unencumbered Carryforward — freeing equivalent E&amp;G base funds for permanent salaries.</p>
+              <div class="concept-tag">$103.4M Pool</div>
+            </div>
+            <div class="concept-card hidden-funds">
+              <div class="concept-icon">🏛️</div>
+              <h3>DSO Cost Recovery</h3>
+              <p>FIU subsidizes 137.5 FTE of personal services to the FIU Foundation (assets: $500M+). 100% cost-recovery reimbursement would capture <strong>$13.3M in recurring E&amp;G</strong> for the salary base.</p>
+              <div class="concept-tag">$13.3M Recoverable</div>
+            </div>
+            <div class="concept-card solution">
+              <div class="concept-icon">🏥</div>
+              <h3>Clinical Revenue Offset</h3>
+              <p>Shift HWCOM clinical faculty off E&amp;G base and onto Baptist Health ($27.7M/yr) and Nicklaus Children's (CARE) revenues — a standard practice at UF Health and USF Health.</p>
+              <div class="concept-tag">$27.7M Recurring</div>
+            </div>
+            <div class="concept-card athletics">
+              <div class="concept-icon">⚖️</div>
+              <h3>Auxiliary Fungibility</h3>
+              <p>FIU forgave $9.05M in athletic debt from central reserves on June 18, 2026. The same legal authority exists to redirect auxiliary surpluses to relieve E&amp;G admin costs — freeing E&amp;G for faculty.</p>
+              <div class="concept-tag">$12.3M Precedent</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ RECURRING ANALYSIS ══════════════════════════════ -->
+    <div class="page" id="page-recurring">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-eyebrow">Budget Deep Dive</div>
+          <h2>Recurring vs. Non-Recurring Funding</h2>
+          <p class="section-desc">FIU's own financial data reveals multiple recurring-equivalent revenue streams that could permanently support salary increases — independent of state legislative earmarks.</p>
+        </div>
+
+        <!-- Revenue Chart -->
+        <div class="analysis-layout">
+          <div class="chart-panel card">
+            <div class="card-header">
+              <h3>FIU Revenue Composition (FY 2020–2025)</h3>
+              <div class="chart-controls">
+                <button class="chart-btn active" data-chart="revenue">Revenue</button>
+                <button class="chart-btn" data-chart="salary">Salary vs. CPI</button>
+                <button class="chart-btn" data-chart="gap">Wage Gap</button>
+              </div>
+            </div>
+            <div class="chart-container"><canvas id="mainChart"></canvas></div>
+            <div class="chart-legend" id="chartLegend"></div>
+          </div>
+          <div class="insights-panel">
+            <div class="insight-card card">
+              <h4>📊 Key Finding: Revenue Growth Outpaces Wage Growth</h4>
+              <p>FIU's E&amp;G budget grew from $710.9M to $736.4M (+3.6%) while the bargaining unit received only a 2.0% base raise (or $2,000 min) in FY 25–26. The cumulative gap since 2020 is ~22 percentage points of CPI vs. zero base raises.</p>
+              <div class="metric-row">
+                <div class="metric"><span class="metric-num green">+3.6%</span><span class="metric-label">E&G Budget Growth</span></div>
+                <div class="metric"><span class="metric-num red">+2.0%</span><span class="metric-label">Base Raise FY 25–26</span></div>
+                <div class="metric"><span class="metric-num red">−25.6pt</span><span class="metric-label">CPI Gap (5yr)</span></div>
+              </div>
+            </div>
+            <div class="insight-card card">
+              <h4>⚖️ The Sufficient Funds Clause — Article 11.I.F</h4>
+              <p>The current clause limits "sufficient recurring funding" to <em>direct state salary earmarks only</em>. The Strategy Report proposes redefining this to include: net tuition growth, DSO cost-recovery savings, clinical revenue offsets, and Carryforward-freed base funds. This single contract change eliminates the administration's veto.</p>
+            </div>
+            <div class="insight-card card highlight">
+              <h4>🏛️ SUS Precedent: Others Don't Wait for Earmarks</h4>
+              <p>UF implemented raises with <strong>zero new state salary funds</strong> by reallocating internal resources. FSU used existing E&amp;G base. USF committed recurring multi-year funds. FIU's earmark-dependency is a policy choice — not a fiscal necessity.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carryforward Chart -->
+        <div class="card" style="margin-top:1.75rem;">
+          <div class="card-header">
+            <h3>E&amp;G Carryforward Reserves — The Arbitrage Opportunity</h3>
+            <div class="chart-legend-inline">
+              <span class="li-dot" style="background:#C8972A"></span> Beginning CF &nbsp;
+              <span class="li-dot" style="background:#16a34a"></span> Unencumbered (Actionable) &nbsp;
+              <span class="li-dot" style="background:#B22234"></span> 7% Statutory Reserve &nbsp;
+              <span class="li-dot" style="background:#003087"></span> E&G Budget (line)
+            </div>
+          </div>
+          <div class="chart-container"><canvas id="carryforwardChart"></canvas></div>
+          <div class="cf-note">
+            💡 <strong>The Arbitrage:</strong> FIU currently pays for IT equipment ($3.38M), capital projects ($19.6M), and other one-time costs from its <em>recurring E&amp;G base</em>. Shifting these to the $103.4M unencumbered Carryforward releases equivalent recurring funds — legally available for permanent faculty salaries under the CBA.
+          </div>
+        </div>
+
+        <!-- Reclassifiable Funds Table -->
+        <div class="card" style="margin-top:1.75rem;">
+          <h3>Complete Reclassifiable Fund Inventory</h3>
+          <p class="card-desc">All identified mechanisms from the Strategy Report that could fund permanent base salary increases without new state appropriations.</p>
+          <table class="data-table reclassify-table">
+            <thead>
+              <tr><th>Fund / Mechanism</th><th>Annual Value</th><th>Strategy Type</th></tr>
+            </thead>
+            <tbody id="reclassifyTableBody"></tbody>
+            <tfoot id="reclassifyTableFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SALARY TRACKER ══════════════════════════════════ -->
+    <div class="page" id="page-salary">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-eyebrow">Compensation Analysis</div>
+          <h2>Salary Tracker &amp; Real Wage Calculator</h2>
+          <p class="section-desc">Compare contractual raises against inflation and see how FIU compares to SUS peers who funded raises without state salary earmarks.</p>
+        </div>
+        <div class="salary-layout">
+          <div class="card calculator-card">
+            <h3>Real Wage Loss Calculator</h3>
+            <p class="card-desc">Enter a 2020 baseline salary to calculate the real purchasing power loss under the current CBA structure.</p>
+            <div class="calc-form">
+              <div class="form-group">
+                <label for="baseSalary">Base Salary (2020 baseline)</label>
+                <div class="input-prefix-wrap"><span class="input-prefix">$</span>
+                  <input type="number" id="baseSalary" value="75000" min="30000" max="300000" step="1000" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="salaryRank">Faculty Rank</label>
+                <select id="salaryRank">
+                  <option value="assistant">Assistant Professor</option>
+                  <option value="associate">Associate Professor</option>
+                  <option value="full" selected>Full Professor</option>
+                  <option value="lecturer">Lecturer / Instructor</option>
+                  <option value="librarian">Librarian</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary full-width" id="calcBtn">Calculate Real Wage Impact</button>
+            <div class="calc-results" id="calcResults" style="display:none;">
+              <div class="results-grid">
+                <div class="result-item"><div class="result-label">Nominal Salary (2025)</div><div class="result-value" id="nominalSalary">—</div></div>
+                <div class="result-item"><div class="result-label">CPI-Adjusted Needed</div><div class="result-value red" id="cpiSalary">—</div></div>
+                <div class="result-item"><div class="result-label">Real Purchasing Power Loss</div><div class="result-value red" id="realLoss">—</div></div>
+                <div class="result-item"><div class="result-label">% Real Wage Decline</div><div class="result-value red" id="realPct">—</div></div>
+              </div>
+              <div class="loss-message" id="lossMessage"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>CBA 2024–2027 Salary Schedule</h3>
+            <p class="card-desc">Contracted increases — all subject to Sufficient Funds Clause (Article 11.I.F).</p>
+            <table class="data-table">
+              <thead><tr><th>Academic Year</th><th>Base Raise</th><th>Minimum $</th><th>Merit Pool</th><th>CPI Est.</th><th>Real Gain</th></tr></thead>
+              <tbody>
+                <tr><td>2024–2025</td><td class="green">3.5%</td><td>$3,500</td><td>—</td><td>~3.5%</td><td class="neutral">≈ 0%</td></tr>
+                <tr><td>2025–2026</td><td class="orange">2.0%</td><td>$2,000</td><td>1.25%</td><td>~3.1%</td><td class="red">−1.1%</td></tr>
+                <tr><td>2026–2027</td><td class="red">1.0%</td><td>$1,000</td><td>2.25%</td><td>~2.8%</td><td class="red">−1.8%</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">⚠️ All raises contingent on "Sufficient Funds Clause" (Art. 11.I.F). The Strategy Report proposes redefining "sufficient" to include Carryforward arbitrage, DSO cost recovery, and clinical revenue offsets.</div>
+
+            <h3 style="margin-top:2rem;">Minimum Salary Floors (2024–25)</h3>
+            <table class="data-table">
+              <thead><tr><th>Category</th><th>Annual Minimum</th><th>Term</th></tr></thead>
+              <tbody>
+                <tr><td>Non-Librarian (Master's, 9-mo)</td><td class="green">$66,000</td><td>9-month</td></tr>
+                <tr><td>Non-Librarian (Doctoral, 9-mo)</td><td class="green">$71,000</td><td>9-month</td></tr>
+                <tr><td>Librarian</td><td class="green">$70,000</td><td>12-month</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Divergence Chart -->
+        <div class="card" style="margin-top:1.75rem;">
+          <div class="card-header">
+            <div>
+              <h3>Faculty Salary vs. Cost of Living — Miami (2019–2025)</h3>
+              <p class="card-desc" style="margin-bottom:0">Indexed to 2019 = 100. FIU base salary (no raise years) held flat while Miami rents rose 63% and local CPI rose 27%.</p>
+            </div>
+            <div class="chart-legend-inline">
+              <span class="li-dot" style="background:#003087"></span> FIU Base Salary &nbsp;
+              <span class="li-dot" style="background:#B22234"></span> Miami-Dade CPI &nbsp;
+              <span class="li-dot" style="background:#d97706"></span> National CPI &nbsp;
+              <span class="li-dot" style="background:#7c3aed"></span> Miami Rent Index
+            </div>
+          </div>
+          <div class="chart-container" style="height:340px;"><canvas id="divergenceChart"></canvas></div>
+          <div class="divergence-callout">
+            <div class="div-stat">
+              <span class="div-num" style="color:#003087">+3.5%</span>
+              <span class="div-label">FIU Base Salary Gain (2019–2025)</span>
+            </div>
+            <div class="div-divider"></div>
+            <div class="div-stat">
+              <span class="div-num" style="color:#B22234">+26.5%</span>
+              <span class="div-label">Miami-Dade CPI Increase</span>
+            </div>
+            <div class="div-divider"></div>
+            <div class="div-stat">
+              <span class="div-num" style="color:#7c3aed">+63%</span>
+              <span class="div-label">Miami Rent Index Increase</span>
+            </div>
+            <div class="div-divider"></div>
+            <div class="div-stat">
+              <span class="div-num" style="color:#B22234">−18.5pp</span>
+              <span class="div-label">Real Purchasing Power Lost</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.75rem;">
+          <h3>Salary Benchmarks vs. Peer Institutions</h3>
+          <p class="card-desc">Average full professor 9-month salary. FIU trails UF by $30K and the national R1 average by $37K.</p>
+          <div class="benchmark-chart-wrap"><canvas id="benchmarkChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ BARGAINING TOOLS ════════════════════════════════ -->
+    <div class="page" id="page-bargaining">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-eyebrow">Strategic Resources</div>
+          <h2>Bargaining Intelligence Tools</h2>
+          <p class="section-desc">Data-driven arguments, precedent evidence, and scenario modeling — all grounded in FIU's own BOT-approved financial records.</p>
+        </div>
+
+        <!-- SUS Comparison Chart -->
+        <div class="card" style="margin-bottom:1.75rem;">
+          <div class="card-header">
+            <h3>SUS Salary Program Comparison (FY 2025–26 / 2026–27)</h3>
+            <div class="chart-legend-inline">
+              <span class="li-dot" style="background:#B22234"></span> FIU Base Raise &nbsp;
+              <span class="li-dot" style="background:#003087"></span> Other SUS Base &nbsp;
+              <span class="li-dot" style="background:#d97706"></span> FIU Merit &nbsp;
+              <span class="li-dot" style="background:#0891b2"></span> Other SUS Merit
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;">
+            <div class="chart-container" style="height:220px;"><canvas id="susChart"></canvas></div>
+            <div>
+              <table class="data-table" style="font-size:0.8rem;">
+                <thead><tr><th>University</th><th>Base</th><th>Merit</th><th>Bonus</th><th>Funding Source</th></tr></thead>
+                <tbody>
+                  <tr style="background:rgba(178,34,52,0.05)"><td><strong>FIU</strong></td><td class="orange">2.0%</td><td>1.25%</td><td>—</td><td style="font-size:0.72rem;">State earmarks only (Clause)</td></tr>
+                  <tr><td>FSU</td><td class="green">1.75%</td><td>0.50%</td><td>$1,000</td><td style="font-size:0.72rem;">Internal E&amp;G reallocation</td></tr>
+                  <tr><td>USF</td><td class="green">2.5%</td><td>1.0%</td><td>$2,000</td><td style="font-size:0.72rem;">Multi-year recurring commitment</td></tr>
+                  <tr><td>UF</td><td class="green">Local</td><td>Local</td><td>Unit</td><td style="font-size:0.72rem;">Proactive internal reallocation</td></tr>
+                  <tr><td>UCF</td><td class="green">3.5%</td><td>3.0%</td><td>$5,500+</td><td style="font-size:0.72rem;">E&amp;G + Auxiliary offsets</td></tr>
+                </tbody>
+              </table>
+              <div class="table-note" style="margin-top:0.75rem;">🔑 UCF's union highlighted: <em>"Nine other SUS universities identified internal mechanisms to reward faculty when UCF claimed it had no funds."</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tools-grid">
+
+          <!-- Sufficient Funds Tracker -->
+          <div class="card tool-card">
+            <div class="tool-icon">📋</div>
+            <h3>Sufficient Funds Clause Tracker</h3>
+            <p>Historical record of when FIU invoked Article 11.I.F to freeze or reduce raises.</p>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="tl-year">2025–26</div>
+                <div class="tl-content"><strong>Clause Invoked — Renegotiation Triggered</strong>
+                  <p>Reduced preeminence funding used to justify reopener. Raises reduced from originally negotiated terms. 2.0% base (or $2,000 min) implemented.</p>
+                  <span class="tl-badge invoked">Invoked</span>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="tl-year">2024–25</div>
+                <div class="tl-content"><strong>Full 3.5% Delivered</strong>
+                  <p>$168M in new legislative funds including $25M recurring preeminence. Full raise delivered.</p>
+                  <span class="tl-badge fulfilled">Fulfilled</span>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="tl-year">2023–24</div>
+                <div class="tl-content"><strong>One-Time Bonus Only (5%)</strong>
+                  <p>No permanent base raise. 5% non-recurring bonus substituted for base salary improvement. Zero lasting impact on member wealth.</p>
+                  <span class="tl-badge partial">Bonus Only</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Arguments from Strategy Report -->
+          <div class="card tool-card">
+            <div class="tool-icon">⚖️</div>
+            <h3>Core Bargaining Arguments</h3>
+            <p>From the Strategy Report — evidence-based arguments grounded in FIU's own BOT-approved financial records.</p>
+            <div class="argument-list">
+              <div class="argument-item">
+                <div class="arg-number">01</div>
+                <div class="arg-content"><strong>The Carryforward Arbitrage</strong>
+                  <p>FIU's $103.4M unencumbered Carryforward (FY 25–26) funds millions in one-time IT and capital costs from the E&amp;G base. Shift those costs to Carryforward → recurring E&amp;G base funds are freed for permanent salaries. Legally clean. BOG-approved.</p></div>
+              </div>
+              <div class="argument-item">
+                <div class="arg-number">02</div>
+                <div class="arg-content"><strong>The Foundation Subsidy</strong>
+                  <p>FIU pays 137.5 FTE of personal services ($18.1M) for the FIU Foundation — a private entity with $500M+ in assets. 100% cost recovery = $13.3M recurring E&amp;G returned to the salary pool immediately.</p></div>
+              </div>
+              <div class="argument-item">
+                <div class="arg-number">03</div>
+                <div class="arg-content"><strong>The Athletics Fungibility Precedent</strong>
+                  <p>On June 18, 2026, the BOT forgave $9.05M in athletic debt from central reserves. $3.2M in auxiliary funds transfer to athletics annually. If reserves are fungible for sports, they're fungible for faculty — argue for equal treatment.</p></div>
+              </div>
+              <div class="argument-item">
+                <div class="arg-number">04</div>
+                <div class="arg-content"><strong>The Clinical Revenue Offset</strong>
+                  <p>HWCOM clinical faculty are paid from E&amp;G base despite generating $17.5M/yr (FY 24–25) in clinical revenue through Baptist Health — rising to $27.7M in FY 26–27. Shift clinical payroll to HCN/CARE funding → E&amp;G base released for non-clinical faculty raises.</p></div>
+              </div>
+              <div class="argument-item">
+                <div class="arg-number">05</div>
+                <div class="arg-content"><strong>The Chancellor Precedent</strong>
+                  <p>SUS Chancellor Rodrigues' $600K salary has increases paid directly by the BOG Foundation (private funds). UFF-FIU should demand the same logic apply to FIU Foundation-funded positions: private foundation pays; E&amp;G base stays with faculty.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upload -->
+          <div class="card tool-card upload-card">
+            <div class="tool-icon">📂</div>
+            <h3>Budget Document Analyzer</h3>
+            <p>Upload FIU budget documents, BOT agendas, or financial reports for team reference.</p>
+            <div class="upload-zone" id="uploadZone">
+              <div class="upload-icon">📄</div>
+              <p>Drop PDF, DOCX, or Excel files here, or click to browse</p>
+              <p class="upload-sub">Supports: FIU Operating Budget, BOT Agendas, Carryforward Plans, CBA Drafts</p>
+              <input type="file" id="fileUpload" accept=".pdf,.xlsx,.xls,.csv,.docx" multiple style="display:none" />
+              <button class="btn btn-ghost" onclick="document.getElementById('fileUpload').click()">Choose Files</button>
+            </div>
+            <div class="uploaded-files" id="uploadedFiles"></div>
+            <div class="loaded-docs">
+              <div class="loaded-doc-item">
+                <span class="doc-icon">📑</span>
+                <div class="doc-info"><strong>UFF-FIU CBA Draft 2024–2027</strong><small>201 pages · PDF · Aug 23, 2024</small></div>
+                <span class="doc-badge">Active</span>
+              </div>
+              <div class="loaded-doc-item">
+                <span class="doc-icon">📊</span>
+                <div class="doc-info"><strong>F&amp;F Board Agenda 6.18.26</strong><small>648 pages · PDF · Finance &amp; Facilities</small></div>
+                <span class="doc-badge">Active</span>
+              </div>
+              <div class="loaded-doc-item">
+                <span class="doc-icon">📋</span>
+                <div class="doc-info"><strong>UFF-FIU Bargaining Strategy Report</strong><small>Strategy Report · Jun 15, 2026 · All 4 reclassification levers</small></div>
+                <span class="doc-badge">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scenario Modeler → now its own tab -->
+          <div class="card tool-card scenario-link-card">
+            <div class="tool-icon">🧮</div>
+            <h3>Scenario Modelers</h3>
+            <p>Two interactive models — Salary Pool Cost and the new Reclassification Leverage Modeler — have been moved to a dedicated tab for deeper analysis.</p>
+            <button class="btn btn-primary" data-nav="scenarios">Open Scenario Modelers →</button>
+          </div>
+
+        </div>
+
+        <!-- Proposed Article 11 Language -->
+        <div class="card" style="margin-top:1.75rem; border-left:4px solid #003087;">
+          <h3>📝 Proposed Article 11.I.F Revision (from Strategy Report)</h3>
+          <p class="card-desc">The Strategy Report recommends the following contract language to eliminate the earmark-only limitation on the Sufficient Funds Clause:</p>
+          <div class="contract-language">
+            <p><em>"The base salary increases and departmental merit pools negotiated for years 2025–2026 and 2026–2027 shall be funded from the university's recurring Educational and General (E&amp;G) base budget. <strong>'Sufficient recurring E&amp;G funding' shall not be limited to direct legislative salary allocations</strong>, but shall encompass the total expansion of the university's recurring E&amp;G revenue pool, which includes:</em></p>
+            <ol>
+              <li>Net recurring tuition and fee growth (including the 15% out-of-state fee increases effective Fall 2026);</li>
+              <li>Recurring E&amp;G base savings captured through 100% cost-recovery reimbursement of the 137.5 FTE of personal services supplied to the FIU Foundation and other DSOs;</li>
+              <li>Recurring E&amp;G base savings achieved by shifting clinical faculty salary lines to self-supporting clinical revenues of the Health Care Network and CARE DSO; and</li>
+              <li>Recurring E&amp;G base budget releases achieved by systematically allocating eligible non-recurring operating expenses to the unencumbered E&amp;G Carryforward Spending Plan."</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCENARIOS ══════════════════════════════════════════ -->
+    <div class="page" id="page-scenarios">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-eyebrow">Financial Modeling</div>
+          <h2>Bargaining Scenario Modelers</h2>
+          <p class="section-desc">Interactive tools to quantify FIU's capacity to fund raises — and counter the administration's "insufficient funds" argument with hard numbers.</p>
+        </div>
+
+        <!-- Sub-tab nav -->
+        <div class="sc-subnav">
+          <button class="sc-tab active" data-scenario="salary-pool">
+            <span class="sc-tab-icon">💰</span>
+            <span class="sc-tab-label">Salary Pool Cost</span>
+            <span class="sc-tab-desc">What does a raise actually cost?</span>
+          </button>
+          <button class="sc-tab" data-scenario="leverage">
+            <span class="sc-tab-icon">🔧</span>
+            <span class="sc-tab-label">Reclassification Leverage</span>
+            <span class="sc-tab-desc">How much E&amp;G base can be freed?</span>
+          </button>
+          <div class="sc-tab-coming">
+            <span class="sc-tab-icon">➕</span>
+            <span class="sc-tab-label">More Coming</span>
+            <span class="sc-tab-desc">Tuition Growth · Treasury Yield</span>
+          </div>
+        </div>
+
+        <!-- Panel 1: Salary Pool Cost -->
+        <div class="sc-panel active" id="sc-salary-pool">
+          <div class="sc-panel-grid">
+            <div class="card">
+              <h3>Salary Pool Cost Modeler</h3>
+              <p class="card-desc">Calculate the total cost of a proposed raise and compare it against identified reclassifiable fund pools — to dismantle the "we can't afford it" argument.</p>
+              <div class="scenario-inputs">
+                <div class="form-group">
+                  <label for="scBargUnit">Bargaining Unit Size (FTE)</label>
+                  <input type="number" id="scBargUnit" value="1200" min="100" max="5000" />
+                </div>
+                <div class="form-group">
+                  <label for="scAvgSalary">Average Base Salary</label>
+                  <div class="input-prefix-wrap"><span class="input-prefix">$</span>
+                    <input type="number" id="scAvgSalary" value="95000" min="50000" max="250000" step="1000" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="scRaise">Proposed Raise %</label>
+                  <div class="input-suffix-wrap">
+                    <input type="number" id="scRaise" value="5" min="0.5" max="20" step="0.5" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-primary full-width" id="modelBtn">Calculate Cost</button>
+              <div class="scenario-results" id="scenarioResults" style="display:none;">
+                <div class="sc-result-row"><span>Total Salary Pool Cost</span><strong id="scTotalCost">—</strong></div>
+                <div class="sc-result-row"><span>As % of State Appropriation</span><strong id="scPctState">—</strong></div>
+                <div class="sc-result-row"><span>As % of Total E&amp;G Budget</span><strong id="scPctEG">—</strong></div>
+                <div class="sc-result-row highlight"><span>Via Carryforward Arbitrage</span><strong id="scCFCover">—</strong></div>
+                <div class="sc-result-row highlight"><span>Via DSO Cost Recovery</span><strong id="scDSOCover">—</strong></div>
+              </div>
+            </div>
+            <div class="card sc-context-card">
+              <h4>📌 How to Use This</h4>
+              <p>Enter the bargaining unit size, average salary, and your target raise. The model shows the total cost and which reclassification mechanisms alone could cover it — without a single new state dollar.</p>
+              <div class="sc-context-facts">
+                <div class="sc-fact"><span class="sc-fact-val">$103.4M</span><span class="sc-fact-lab">Unencumbered Carryforward available to free E&amp;G base</span></div>
+                <div class="sc-fact"><span class="sc-fact-val">$13.3M</span><span class="sc-fact-lab">Recoverable from DSO 100% cost-recovery mandate</span></div>
+                <div class="sc-fact"><span class="sc-fact-val">$12.0M</span><span class="sc-fact-lab">E&amp;G freed by shifting HWCOM clinical payroll to Baptist Health</span></div>
+                <div class="sc-fact"><span class="sc-fact-val">$5–7M</span><span class="sc-fact-lab">Typical total cost of a 4–5% base raise for the full unit</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Reclassification Leverage -->
+        <div class="sc-panel" id="sc-leverage">
+          <div class="card lever-header-card">
+            <h3>🔧 Reclassification Leverage Modeler</h3>
+            <p class="card-desc">Dial each of FIU's four internal funding levers and see in real time how much recurring E&amp;G base is freed — and what percentage raise that supports for the entire bargaining unit. This is the core analytical argument from the Strategy Report.</p>
+          </div>
+
+          <div class="lever-grid">
+            <!-- Levers -->
+            <div class="card levers-card">
+              <h4>Adjust the Four Levers</h4>
+              <p class="card-desc">Each slider represents the degree to which UFF-FIU successfully demands implementation of the Strategy Report mechanism.</p>
+
+              <div class="lever-group">
+                <div class="lever-header">
+                  <div class="lever-title">
+                    <span class="lever-badge cf">CF</span>
+                    <strong>Carryforward Arbitrage</strong>
+                  </div>
+                  <span class="lever-value-display" id="lev-cf-display">50%</span>
+                </div>
+                <p class="lever-desc">% of eligible non-recurring E&amp;G expenses ($22M: IT, capital, one-time ops) shifted to the unencumbered Carryforward Spending Plan.</p>
+                <div class="slider-wrap">
+                  <input type="range" id="lev-cf" min="0" max="100" value="50" step="5" class="lever-slider" />
+                  <div class="slider-labels"><span>0%</span><span>50%</span><span>100%</span></div>
+                </div>
+                <div class="lever-freed" id="lev-cf-freed">Frees: <strong>$11.0M</strong></div>
+              </div>
+
+              <div class="lever-group">
+                <div class="lever-header">
+                  <div class="lever-title">
+                    <span class="lever-badge dso">DSO</span>
+                    <strong>DSO Cost Recovery</strong>
+                  </div>
+                  <span class="lever-value-display" id="lev-dso-display">0%</span>
+                </div>
+                <p class="lever-desc">% of the $13.3M FIU Foundation personal services subsidy recovered through mandatory cost-reimbursement (BOT mandate required).</p>
+                <div class="slider-wrap">
+                  <input type="range" id="lev-dso" min="0" max="100" value="0" step="5" class="lever-slider" />
+                  <div class="slider-labels"><span>0%</span><span>50%</span><span>100%</span></div>
+                </div>
+                <div class="lever-freed" id="lev-dso-freed">Frees: <strong>$0.0M</strong></div>
+              </div>
+
+              <div class="lever-group">
+                <div class="lever-header">
+                  <div class="lever-title">
+                    <span class="lever-badge clin">CLIN</span>
+                    <strong>Clinical Revenue Offset</strong>
+                  </div>
+                  <span class="lever-value-display" id="lev-clin-display">0%</span>
+                </div>
+                <p class="lever-desc">% of HWCOM clinical faculty salary lines shifted from E&amp;G base onto Baptist Health / CARE recurring clinical revenues (max releasable: $12M).</p>
+                <div class="slider-wrap">
+                  <input type="range" id="lev-clin" min="0" max="100" value="0" step="5" class="lever-slider" />
+                  <div class="slider-labels"><span>0%</span><span>50%</span><span>100%</span></div>
+                </div>
+                <div class="lever-freed" id="lev-clin-freed">Frees: <strong>$0.0M</strong></div>
+              </div>
+
+              <div class="lever-group">
+                <div class="lever-header">
+                  <div class="lever-title">
+                    <span class="lever-badge aux">AUX</span>
+                    <strong>Auxiliary Shared Services Fee</strong>
+                  </div>
+                  <span class="lever-value-display" id="lev-aux-display">0 pp</span>
+                </div>
+                <p class="lever-desc">Additional percentage points above the current 8% auxiliary shared services fee. Each +1pp shifts ~$2M of admin payroll off E&amp;G (max +5pp = $10M).</p>
+                <div class="slider-wrap">
+                  <input type="range" id="lev-aux" min="0" max="5" value="0" step="0.5" class="lever-slider" />
+                  <div class="slider-labels"><span>+0pp</span><span>+2.5pp</span><span>+5pp</span></div>
+                </div>
+                <div class="lever-freed" id="lev-aux-freed">Frees: <strong>$0.0M</strong></div>
+              </div>
+
+              <div class="lever-unit-inputs">
+                <div class="form-group">
+                  <label for="lev-fte">Bargaining Unit FTE</label>
+                  <input type="number" id="lev-fte" value="1200" min="500" max="3000" step="50" />
+                </div>
+                <div class="form-group">
+                  <label for="lev-avg-sal">Avg. Base Salary ($)</label>
+                  <div class="input-prefix-wrap"><span class="input-prefix">$</span>
+                    <input type="number" id="lev-avg-sal" value="95000" min="50000" max="200000" step="1000" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Results -->
+            <div class="lever-results-col">
+              <div class="card lever-results-card">
+                <h4>Live Impact</h4>
+                <div class="lever-total-freed">
+                  <div class="ltf-label">Total E&amp;G Base Freed</div>
+                  <div class="ltf-value" id="lev-total-freed">$11.0M</div>
+                </div>
+                <div class="lever-raise-supported">
+                  <div class="lrs-label">Base Raise Supported</div>
+                  <div class="lrs-value" id="lev-raise-pct">~0.97%</div>
+                  <div class="lrs-sub" id="lev-raise-sub">for 1,200 FTE at $95K avg</div>
+                </div>
+
+                <!-- Funding meter -->
+                <div class="funding-meter-wrap">
+                  <div class="fm-labels">
+                    <span>Funds freed</span>
+                    <span id="lev-meter-pct">0%</span>
+                  </div>
+                  <div class="funding-meter">
+                    <div class="funding-meter-fill" id="levMeterFill"></div>
+                    <div class="funding-meter-target" id="levMeterTarget" title="Target: 4% raise cost"></div>
+                  </div>
+                  <div class="fm-legend">
+                    <span class="fm-fill-key"></span> Freed &nbsp;
+                    <span class="fm-target-key"></span> 4% raise cost
+                  </div>
+                </div>
+
+                <!-- Per-lever breakdown -->
+                <div class="lever-breakdown">
+                  <div class="lb-row">
+                    <span class="lb-label"><span class="lever-badge cf" style="font-size:0.65rem">CF</span> Carryforward</span>
+                    <div class="lb-bar-wrap"><div class="lb-bar cf-bar" id="lb-cf-bar"></div></div>
+                    <span class="lb-val" id="lb-cf-val">$11.0M</span>
+                  </div>
+                  <div class="lb-row">
+                    <span class="lb-label"><span class="lever-badge dso" style="font-size:0.65rem">DSO</span> DSO Recovery</span>
+                    <div class="lb-bar-wrap"><div class="lb-bar dso-bar" id="lb-dso-bar"></div></div>
+                    <span class="lb-val" id="lb-dso-val">$0.0M</span>
+                  </div>
+                  <div class="lb-row">
+                    <span class="lb-label"><span class="lever-badge clin" style="font-size:0.65rem">CLIN</span> Clinical Offset</span>
+                    <div class="lb-bar-wrap"><div class="lb-bar clin-bar" id="lb-clin-bar"></div></div>
+                    <span class="lb-val" id="lb-clin-val">$0.0M</span>
+                  </div>
+                  <div class="lb-row">
+                    <span class="lb-label"><span class="lever-badge aux" style="font-size:0.65rem">AUX</span> Aux. Fee</span>
+                    <div class="lb-bar-wrap"><div class="lb-bar aux-bar" id="lb-aux-bar"></div></div>
+                    <span class="lb-val" id="lb-aux-val">$0.0M</span>
+                  </div>
+                </div>
+
+                <div class="lever-verdict" id="leverVerdict">
+                  <strong>💡 Adjust the levers to see what FIU can fund.</strong>
+                </div>
+              </div>
+
+              <div class="card lever-ref-card">
+                <h4>📋 Strategy Report Targets</h4>
+                <div class="sc-context-facts">
+                  <div class="sc-fact"><span class="sc-fact-val">$22M</span><span class="sc-fact-lab">Eligible non-recurring E&amp;G expenses (full CF arbitrage max)</span></div>
+                  <div class="sc-fact"><span class="sc-fact-val">$13.3M</span><span class="sc-fact-lab">DSO subsidy recoverable at 100% cost-recovery</span></div>
+                  <div class="sc-fact"><span class="sc-fact-val">$12.0M</span><span class="sc-fact-lab">HWCOM E&amp;G relief if shifted to Baptist Health funding</span></div>
+                  <div class="sc-fact"><span class="sc-fact-val">$10.0M</span><span class="sc-fact-lab">Aux fee relief max (+5pp × $2M/pp)</span></div>
+                  <div class="sc-fact" style="border-top:1px solid #e2e8f0;padding-top:0.5rem;margin-top:0.25rem">
+                    <span class="sc-fact-val" style="color:#16a34a">$57.3M</span>
+                    <span class="sc-fact-lab"><strong>Total if all levers fully engaged</strong> — vs. ~$5.7M cost of a 5% raise</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ DOCUMENTS ════════════════════════════════════════ -->
+    <div class="page" id="page-documents">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-eyebrow">Reference Library</div>
+          <h2>Key Documents &amp; Resources</h2>
+          <p class="section-desc">Curated financial and contractual documents for the bargaining team.</p>
+        </div>
+        <div class="doc-grid">
+          <div class="doc-card card">
+            <div class="doc-type-badge cba">Strategy</div>
+            <h4>UFF-FIU Bargaining Strategy Report</h4>
+            <p>The primary research document underpinning this platform. Covers Carryforward arbitrage, DSO subsidy capture, clinical revenue offsets, auxiliary fungibility, proposed Article 11 language, and Policy 16 enhancements.</p>
+            <div class="doc-meta">June 15, 2026 · DOCX · ~35,000 words · 34 citations</div>
+            <div class="doc-key-items"><strong>Key Sections:</strong>
+              <ul>
+                <li>Carryforward Spending Plan Arbitrage</li>
+                <li>DSO Personal Services — $13.3M Recovery</li>
+                <li>Baptist Health / CARE Clinical Offsets</li>
+                <li>Athletics Auxiliary Fungibility Precedent</li>
+                <li>Proposed Article 11.I.F Revised Language</li>
+              </ul>
+            </div>
+          </div>
+          <div class="doc-card card">
+            <div class="doc-type-badge cba">CBA</div>
+            <h4>UFF-FIU Collective Bargaining Agreement</h4>
+            <p>Draft 2024–2027. Contains salary articles, Sufficient Funds Clause (Art. 11.I.F), minimum salary provisions, merit pay framework, and Policy 16 Benefits.</p>
+            <div class="doc-meta">201 pages · PDF · Aug 23, 2024</div>
+            <div class="doc-key-items"><strong>Key Articles:</strong>
+              <ul><li>Article 11 — Salaries (incl. Sufficient Funds Clause)</li><li>Article 12 — Merit Pay</li><li>BOT-UFF Policy 16 — Benefits</li></ul>
+            </div>
+          </div>
+          <div class="doc-card card">
+            <div class="doc-type-badge agenda">BOT</div>
+            <h4>Finance &amp; Facilities Committee Agenda</h4>
+            <p>BOT F&amp;F meeting, June 18, 2026. Contains the $9.05M athletics loan forgiveness, auxiliary transfer approvals, $75 International Student Service Fee, FY 26–27 operating budget, and FIU Health/Baptist Health financials.</p>
+            <div class="doc-meta">648 pages · PDF · Jun 18, 2026</div>
+            <div class="doc-key-items"><strong>Key Items:</strong>
+              <ul><li>Athletics Intracompany Loan Forgiveness ($9.05M)</li><li>Auxiliary Transfers to Athletics ($3.2M)</li><li>FY 2026–27 Operating Budget ($736.4M E&G)</li></ul>
+            </div>
+          </div>
+          <div class="doc-card card external">
+            <div class="doc-type-badge external-badge">External</div>
+            <h4>FIU Carryforward Spending Plans</h4>
+            <p>Annual BOG-submitted Carryforward plans documenting FIU's unencumbered reserve balances and spending allocations. Source for the $103.4M arbitrage figure.</p>
+            <div class="doc-meta">FIU Office of Financial Planning</div>
+            <a href="https://ofp.fiu.edu/wp-content/uploads/2024/06/FY2024-25_CF_Budget_Process.pdf" target="_blank" rel="noopener" class="btn btn-ghost small-btn">View FY 24–25 Plan →</a>
+          </div>
+          <div class="doc-card card external">
+            <div class="doc-type-badge external-badge">BOG</div>
+            <h4>BOG Regulation 9.007 — Carryforward</h4>
+            <p>Governs the 7% minimum E&amp;G reserve and use of unencumbered Carryforward funds. Key legal authority for the arbitrage strategy.</p>
+            <div class="doc-meta">Florida Board of Governors</div>
+            <a href="https://www.flbog.edu/wp-content/uploads/9.007-Regulation.pdf" target="_blank" rel="noopener" class="btn btn-ghost small-btn">View Regulation →</a>
+          </div>
+          <div class="doc-card card external add-doc">
+            <div class="doc-type-badge upload-badge">+ Add</div>
+            <h4>Upload New Document</h4>
+            <p>Add additional budget reports, legislative appropriations, or training documents for the team to reference.</p>
+            <button class="btn btn-primary" onclick="document.getElementById('fileUpload').click()">Upload Document</button>
+          </div>
+        </div>
+
+        <div class="footer-bar">
+          <div class="footer-brand">
+            <strong>UFF-FIU Budget Intelligence</strong>
+            <span>For the United Faculty of Florida, FIU Chapter · Collective bargaining use only</span>
+          </div>
+          <div class="footer-links">
+            <a href="https://www.uff-fiu.net/" target="_blank" rel="noopener">UFF-FIU</a>
+            <a href="https://finance.fiu.edu/" target="_blank" rel="noopener">FIU Finance</a>
+            <a href="https://www.flbog.edu/" target="_blank" rel="noopener">FL BOG</a>
+            <a href="https://uff-uf.org/" target="_blank" rel="noopener">UFF Statewide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

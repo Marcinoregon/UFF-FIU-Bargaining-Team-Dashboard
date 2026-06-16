@@ -1,0 +1,17 @@
+# Ignore large source documents (kept locally, not needed for the web app)
+*.pdf
+*.docx
+*.doc
+*.xlsx
+*.xls
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
